@@ -139,11 +139,6 @@ class RegexReader:
                 self._process_sub_regex(0, self._end_current_group))
         else:
             begin_second_group = self._end_current_group
-            if isinstance(next_node, Symbol):
-                self.head = Concatenation()
-            else:
-                self.head = next_node
-                begin_second_group += 1
             self.sons.append(
                 self._process_sub_regex(0, self._end_current_group))
             self.sons.append(self._process_sub_regex(begin_second_group,
